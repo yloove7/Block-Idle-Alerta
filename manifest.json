@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "BlockIdle - IdleDeck HUD",
+  "version": "1.26.0",
+  "description": "Painel de produtividade, ondas, minions e Saco do Nether para BlockIdle",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*"
+      ],
+      "js": [
+        "engine/StateManager.js",
+        "engine/InventoryScanner.js",
+        "engine/LocationTracker.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ]
+}
